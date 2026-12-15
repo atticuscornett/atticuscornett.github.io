@@ -40,7 +40,7 @@ export function unblurOnScroll(node: HTMLElement) {
     const observer = new IntersectionObserver(
         ([entry]) => {
             // Entrance Animation
-            if (!isVisible && entry.intersectionRatio >= 0.3) {
+            if (!isVisible && entry.intersectionRatio >= 0.15) {
                 isVisible = true;
                 animate(node, { filter: "blur(0px)" }, { duration: 0.7, ease: "easeOut" });
             }
@@ -50,7 +50,7 @@ export function unblurOnScroll(node: HTMLElement) {
                 animate(node, { filter: "blur(6px)" }, { duration: 0.01 });
             }
         },
-        { threshold: [0, 0.3] } // Fire at 0% and 30% visibility
+        { threshold: [0, 0.15] } // Fire at 0% and 15% visibility
     );
 
     observer.observe(node);

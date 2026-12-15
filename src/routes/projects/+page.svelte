@@ -1,7 +1,7 @@
 <script>
     import {projects} from "#lib/ProjectDetails.ts";
     import Section from "#lib/components/Section.svelte";
-    import {revealTitle} from "#lib/animations";
+    import {revealTitle, unblurOnScroll} from "#lib/animations";
 </script>
 
 <svelte:head>
@@ -18,7 +18,7 @@
                 <h2 class="underline green-underline">{project.name}</h2>
             </div>
         </div>
-        <div class="right-side">
+        <div class="right-side" {@attach unblurOnScroll}>
             <div class="screenshot-container">
                 {#each project.screenshotSrcs as screenshotSrc, j (project.name + '-img' + j)}
                     <img src={screenshotSrc} alt="{project.name} Screenshot {j + 1}" class="screenshot">

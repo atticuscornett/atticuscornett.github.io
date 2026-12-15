@@ -24,7 +24,9 @@ onMount(() => {
         <h1 class="underline">atticus cornett.</h1>
         <h3>// software developer<br>
             // student @ Troy University<br><br>
-            <a href="#about-me">[ABOUT]</a> - <a href="#projects">[PROJECTS]</a> - <a href="#contact">[CONTACT]</a>
+            <a href="#about-me" class="header-link">[ABOUT]</a> -
+            <a href="#projects" class="header-link">[PROJECTS]</a> -
+            <a href="#contact" class="header-link">[CONTACT]</a>
         </h3>
     </div>
 </Section>
