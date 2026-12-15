@@ -12,7 +12,7 @@ export function revealTitle(parent: HTMLElement) {
     const observer = new IntersectionObserver(
         ([entry]) => {
             // Entrance Animation
-            if (!isVisible && entry.intersectionRatio >= 0.2) {
+            if (!isVisible && entry.intersectionRatio >= 0.4) {
                 isVisible = true;
                 animate(node, { opacity: 1, y: 0 }, { duration: 0.6, ease: "easeOut" });
             }
@@ -22,7 +22,7 @@ export function revealTitle(parent: HTMLElement) {
                 animate(node, { opacity: 0, y: 24 }, { duration: 0.01 });
             }
         },
-        { threshold: [0, 0.2] } // Fire at 0% and 20% visibility
+        { threshold: [0, 0.4] } // Fire at 0% and 40% visibility
     );
 
     observer.observe(node);
