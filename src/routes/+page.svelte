@@ -1,8 +1,9 @@
 <script>
 import {onMount} from "svelte";
-import Section from "$lib/components/Section.svelte";
-import {projects} from "$lib/ProjectDetails";
-    import { page } from "$app/state";
+import Section from "#lib/components/Section.svelte";
+import {projects} from "#lib/ProjectDetails.ts";
+import { page } from "$app/state";
+import {revealTitle, unblurOnScroll} from "#lib/animations";
 
 const featuredProjects = projects.filter((project) => project.featured);
 let featuredProject = $state(featuredProjects[0]);
@@ -22,15 +23,21 @@ onMount(() => {
         <h2 class="head">i am</h2>
         <h1 class="underline">atticus cornett.</h1>
         <h3>// software developer<br>
-            // student @ Troy University</h3>
+            // student @ Troy University<br><br>
+            <a href="#about-me" class="header-link">[ABOUT]</a> -
+            <a href="#projects" class="header-link">[PROJECTS]</a> -
+            <a href="#contact" class="header-link">[CONTACT]</a>
+        </h3>
     </div>
 </Section>
 <Section name="about-me" style="black">
-    <div class="left-side">
-        <h3>01</h3>
-        <h2 class="underline red-underline">About Me</h2>
+    <div {@attach revealTitle} class="left-side">
+        <div class="animated-header">
+            <h3>01</h3>
+            <h2 class="underline red-underline">About Me</h2>
+        </div>
     </div>
-    <div class="right-side">
+    <div class="right-side" {@attach unblurOnScroll}>
         <p>
             I am <span class="italic">Atticus Cornett</span>,
             a software developer currently studying Computer Science at Troy University.
@@ -44,11 +51,13 @@ onMount(() => {
     </div>
 </Section>
 <Section name="projects">
-    <div class="left-side">
-        <h3>02</h3>
-        <h2 class="underline green-underline">Projects</h2>
+    <div {@attach revealTitle} class="left-side">
+        <div class="animated-header">
+            <h3>02</h3>
+            <h2 class="underline green-underline">Projects</h2>
+        </div>
     </div>
-    <div class="right-side">
+    <div class="right-side" {@attach unblurOnScroll}>
         <div class="featured-project-container">
             <div class="featured-project-header">
                 <h3 class="italic">Featured Project</h3>
@@ -74,11 +83,13 @@ onMount(() => {
     </div>
 </Section>
 <Section name="contact" style="black">
-    <div class="left-side">
-        <h3>03</h3>
-        <h2 class="underline yellow-underline">Contact</h2>
+    <div {@attach revealTitle} class="left-side">
+        <div class="animated-header">
+            <h3>03</h3>
+            <h2 class="underline yellow-underline">Contact</h2>
+        </div>
     </div>
-    <div class="right-side">
+    <div class="right-side" {@attach unblurOnScroll}>
         <h2 class="contact-header">Let's get in touch!</h2>
         <p>
             You can find me on <a href="https://github.com/atticuscornett" rel="external" target="_blank" class="light-link">GitHub</a>
@@ -300,6 +311,10 @@ onMount(() => {
         font-size: 1.1rem;
         outline: none;
         font-family: "Noto Serif", serif;
+    }
+
+    .header-link {
+        color: #323232;
     }
 
     textarea:focus-visible {
