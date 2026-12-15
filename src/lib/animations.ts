@@ -29,3 +29,31 @@ export function revealTitle(parent: HTMLElement) {
 
     return () => observer.disconnect();
 }
+
+export function unblurOnScroll(node: HTMLElement) {
+    if (!node) return;
+
+    node.style.filter = "blur(6px)";
+
+    let isVisible = false;
+
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+            // Entrance Animation
+            if (!isVisible && entry.intersectionRatio >= 0.3) {
+                isVisible = true;
+                animate(node, { filter: "blur(0px)" }, { duration: 0.7, ease: "easeOut" });
+            }
+            // Exit Animation
+            else if (isVisible && entry.intersectionRatio === 0) {
+                isVisible = false;
+                animate(node, { filter: "blur(6px)" }, { duration: 0.01 });
+            }
+        },
+        { threshold: [0, 0.3] } // Fire at 0% and 30% visibility
+    );
+
+    observer.observe(node);
+
+    return () => observer.disconnect();
+}
